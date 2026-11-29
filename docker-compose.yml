@@ -1,0 +1,10 @@
+services:
+  meri-bhasha:
+    image: nginx:1.27-alpine
+    container_name: meri-bhasha
+    ports:
+      - "3000:80"
+    volumes:
+      - ./:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    restart: unless-stopped

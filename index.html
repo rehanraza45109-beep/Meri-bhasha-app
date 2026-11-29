@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meri Bhasha - Voice Document Helper</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">म</div>
+        <div>
+          <h1>Meri Bhasha</h1>
+          <p>Voice-first document helper</p>
+        </div>
+      </div>
+      <div class="status" id="status">Ready</div>
+    </header>
+
+    <section class="hero">
+      <h2>Samajhna hai? Bas boliye.</h2>
+      <p>Ask about forms, bills and official documents in simple Hindi or English.</p>
+
+      <div class="language-row">
+        <button class="lang active" data-lang="hi-IN">हिंदी</button>
+        <button class="lang" data-lang="en-IN">English</button>
+      </div>
+
+      <button id="micButton" class="mic-button" aria-label="Start voice input">
+        <span class="mic-icon">🎙️</span>
+        <span id="micLabel">Bolne ke liye tap karein</span>
+      </button>
+
+      <p class="voice-hint" id="voiceHint">Try: “Is form mein kya fill karna hai?”</p>
+    </section>
+
+    <section class="conversation" id="conversation">
+      <div class="message assistant">
+        <div class="avatar">म</div>
+        <div>
+          <strong>Meri Bhasha</strong>
+          <p>Namaste! Document samajhne ke liye mujhe bolkar batayein ki aapko kya jaana hai.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="document-card">
+      <div>
+        <h3>📄 Document add karein</h3>
+        <p>Photo/PDF upload karke uske baare mein voice se sawaal poochhein.</p>
+      </div>
+      <label class="upload-button">
+        <input id="documentInput" type="file" accept="image/*,.pdf">
+        <span>Upload / Camera</span>
+      </label>
+      <div id="documentPreview" class="document-preview hidden"></div>
+    </section>
+
+    <section class="quick-actions">
+      <button data-question="Is document mein kya likha hai?">📖 Explain document</button>
+      <button data-question="Mujhe kya fill karna hai?">✍️ What to fill?</button>
+      <button data-question="Important date kya hai?">📅 Important date</button>
+      <button data-question="Income proof kya hota hai?">❓ Explain a term</button>
+    </section>
+
+    <footer>
+      <p>Prototype • No API key required • Voice + document guidance</p>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,306 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #172033;
+  background: #f5f7fb;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top right, rgba(74, 108, 247, 0.12), transparent 35%),
+    #f5f7fb;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app-shell {
+  width: min(760px, 100%);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 18px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: #3157d5;
+  color: white;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.brand h1 {
+  font-size: 20px;
+}
+
+.brand p {
+  color: #697386;
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+.status {
+  padding: 7px 11px;
+  border-radius: 999px;
+  background: #eaf0ff;
+  color: #3157d5;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.hero {
+  text-align: center;
+  background: white;
+  border-radius: 26px;
+  padding: 28px 20px 24px;
+  box-shadow: 0 12px 40px rgba(25, 39, 72, 0.08);
+}
+
+.hero h2 {
+  font-size: 27px;
+  margin-bottom: 8px;
+}
+
+.hero > p {
+  color: #667085;
+  line-height: 1.5;
+}
+
+.language-row {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 20px 0;
+}
+
+.lang {
+  border: 1px solid #d9dfeb;
+  background: #fff;
+  border-radius: 999px;
+  padding: 9px 18px;
+  color: #4d5668;
+}
+
+.lang.active {
+  background: #172b65;
+  border-color: #172b65;
+  color: white;
+}
+
+.mic-button {
+  width: min(260px, 90%);
+  min-height: 110px;
+  border: 0;
+  border-radius: 30px;
+  background: #3157d5;
+  color: white;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  box-shadow: 0 14px 28px rgba(49, 87, 213, 0.25);
+  transition: transform .15s ease;
+}
+
+.mic-button:active {
+  transform: scale(.97);
+}
+
+.mic-button.listening {
+  background: #b42318;
+  animation: pulse 1.2s infinite;
+}
+
+.mic-icon {
+  font-size: 34px;
+}
+
+.mic-button span:last-child {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.voice-hint {
+  margin-top: 14px;
+  font-size: 13px;
+  color: #667085;
+}
+
+.conversation {
+  display: grid;
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.message {
+  display: flex;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 18px;
+  line-height: 1.5;
+}
+
+.message.assistant {
+  background: white;
+  border: 1px solid #e6eaf2;
+}
+
+.message.user {
+  background: #eaf0ff;
+  margin-left: 30px;
+}
+
+.avatar {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #3157d5;
+  color: white;
+  font-weight: 800;
+}
+
+.message.user .avatar {
+  background: #172033;
+}
+
+.message strong {
+  font-size: 13px;
+}
+
+.message p {
+  margin-top: 3px;
+  font-size: 14px;
+  color: #475467;
+}
+
+.document-card {
+  background: white;
+  border: 1px solid #e5e9f1;
+  border-radius: 20px;
+  padding: 17px;
+  display: grid;
+  gap: 12px;
+}
+
+.document-card h3 {
+  font-size: 16px;
+}
+
+.document-card p {
+  color: #667085;
+  font-size: 13px;
+  margin-top: 4px;
+  line-height: 1.4;
+}
+
+.upload-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed #9aa8c2;
+  border-radius: 14px;
+  padding: 13px;
+  color: #3157d5;
+  font-weight: 800;
+  background: #f8faff;
+}
+
+.upload-button input {
+  display: none;
+}
+
+.document-preview {
+  border-radius: 14px;
+  padding: 12px;
+  background: #f4f6fa;
+  font-size: 13px;
+  color: #475467;
+}
+
+.hidden {
+  display: none;
+}
+
+.quick-actions {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.quick-actions button {
+  text-align: left;
+  border: 1px solid #e0e5ee;
+  background: white;
+  border-radius: 15px;
+  padding: 13px;
+  color: #344054;
+}
+
+.quick-actions button:hover {
+  border-color: #3157d5;
+}
+
+footer {
+  text-align: center;
+  color: #98a2b3;
+  font-size: 11px;
+  padding: 12px;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+
+@media (max-width: 520px) {
+  .app-shell {
+    padding: 12px;
+  }
+
+  .hero {
+    padding: 23px 14px;
+  }
+
+  .hero h2 {
+    font-size: 23px;
+  }
+
+  .quick-actions {
+    grid-template-columns: 1fr;
+  }
+}
